@@ -7,7 +7,7 @@ Everything here is simulation-only. No bench, no hardware, no claim that there i
 
 ---
 
-## 0. Before any code — Claude Code prompt
+## 0. Before any code — build instructions
 
 ```
 Read docs/handoff.md and foae/config.py before doing anything.

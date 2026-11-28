@@ -11,12 +11,18 @@ polling (OBD-II tester at the DLC)
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 
 from . import physics as ph
 from . import signals
 from .features import passive_features, poll_features
+
+# Sensitivity switch: compute the excitation proxy from the uncorrupted recording
+# ("oracle") instead of from the frames/responses that survived the fault.
+ORACLE_EXC = os.environ.get("OCWD_ORACLE_EXC", "0") == "1"
 
 CLASSES = ["healthy", "dlc_wear", "ecu_local", "emi", "overflow_or_random"]
 
@@ -87,8 +93,11 @@ def passive_instance(sess, t0: float, W: float, cls: int, stage: int, p: ph.Cont
     t, cid, pl = t[keep], cid[keep], pl[keep]
     rpm_obs = spd_obs = None
     if use_excitation and signals.has_decoder(sess.vehicle):
-        rpm_obs = signals.decode(sess.vehicle, t, cid, pl, "rpm")
-        spd_obs = signals.decode(sess.vehicle, t, cid, pl, "speed")
+        if ORACLE_EXC:
+            rpm_obs, spd_obs = rpm_true, spd_true
+        else:
+            rpm_obs = signals.decode(sess.vehicle, t, cid, pl, "rpm")
+            spd_obs = signals.decode(sess.vehicle, t, cid, pl, "speed")
     f = passive_features(t, cid, t0, W, rpm_obs, spd_obs)
     f.update(cls=cls, stage=stage if cls == 1 else 0, R=R, vehicle=sess.vehicle,
              scenario=sess.scenario, session=sess.name, t0=t0)
@@ -169,8 +178,12 @@ def poll_instance(sess, t0: float, W: float, cls: int, stage: int, p: ph.Contact
         idx = np.clip(idx, 0, len(tk) - 1)
         ok = np.abs(tk[idx] - ts) < 1e-9
         return ts[ok] + shift[idx[ok]], vs[ok]
-    rpm_obs = surv(rt, rv)
-    spd_obs = surv(st, sv)
+    if ORACLE_EXC:   # every recorded sample, on the (shifted) time axis of the simulated loop
+        sh = lambda ts: ts + np.interp(ts, tk, shift) if len(tk) > 1 else ts
+        rpm_obs, spd_obs = (sh(rt), rv), (sh(st), sv)
+    else:
+        rpm_obs = surv(rt, rv)
+        spd_obs = surv(st, sv)
     f = poll_features(t2, pid2, t0, W, rpm_obs, spd_obs)
     f.update(cls=cls, stage=stage if cls == 1 else 0, R=R, vehicle=sess.vehicle,
              scenario=sess.scenario, session=sess.name, t0=t0)

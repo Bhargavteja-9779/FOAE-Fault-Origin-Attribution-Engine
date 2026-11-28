@@ -1,0 +1,56 @@
+{
+  "test GM (trained on other makes)": {
+    "auroc_all": 0.8734528173387017,
+    "s1_vs_healthy": 0.525390301063638,
+    "s2_vs_healthy": 0.8588714620515593,
+    "s3_vs_healthy": 0.9961889309536687
+  },
+  "test KIA (trained on other makes)": {
+    "auroc_all": 0.8692093498284965,
+    "s1_vs_healthy": 0.5858480749219563,
+    "s2_vs_healthy": 0.9457162677766217,
+    "s3_vs_healthy": 0.9784946236559141
+  },
+  "test MIRGU (undisclosed make) (trained on other makes)": {
+    "auroc_all": 0.9038065843621399,
+    "s1_vs_healthy": 0.5185185185185186,
+    "s2_vs_healthy": 0.8981481481481481,
+    "s3_vs_healthy": 1.0
+  },
+  "test Subaru (trained on other makes)": {
+    "auroc_all": 0.9101783942743764,
+    "s1_vs_healthy": 0.5999149659863945,
+    "s2_vs_healthy": 0.9821960034013606,
+    "s3_vs_healthy": 0.9941539115646258
+  },
+  "pooled leave-one-make-out": {
+    "auroc_all": 0.8763426140658284,
+    "s1_vs_healthy": 0.5403261511216056,
+    "s2_vs_healthy": 0.882695226851071,
+    "s3_vs_healthy": 0.994239121268342
+  },
+  "train GM only -> test non-GM": {
+    "auroc_all": 0.8953807547864664,
+    "s1_vs_healthy": 0.5985663082437276,
+    "s2_vs_healthy": 0.9664508421012064,
+    "s3_vs_healthy": 0.9927930011176629
+  },
+  "train non-GM only -> test GM": {
+    "auroc_all": 0.8734528173387017,
+    "s1_vs_healthy": 0.525390301063638,
+    "s2_vs_healthy": 0.8588714620515593,
+    "s3_vs_healthy": 0.9961889309536687
+  },
+  "LOVO (main), GM vehicles": {
+    "auroc_all": 0.8814210884762534,
+    "s1_vs_healthy": 0.5505895078420768,
+    "s2_vs_healthy": 0.8798557778979629,
+    "s3_vs_healthy": 0.9963403641608076
+  },
+  "LOVO (main), non-GM vehicles": {
+    "auroc_all": 0.8951677136727432,
+    "s1_vs_healthy": 0.5901645662311636,
+    "s2_vs_healthy": 0.9634639842756387,
+    "s3_vs_healthy": 0.9895170925347825
+  }
+}

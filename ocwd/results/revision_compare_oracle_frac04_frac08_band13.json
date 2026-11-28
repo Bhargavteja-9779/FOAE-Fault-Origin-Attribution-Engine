@@ -1,0 +1,294 @@
+{
+  "fullbus": {
+    "nom": {
+      "auroc_all": 0.8793641423511552,
+      "s1_vs_healthy": 0.5645292207792207,
+      "s2_vs_healthy": 0.8951077331759152,
+      "s3_vs_healthy": 0.9945553634677011,
+      "coherence_test_auroc": 0.5974078681059201,
+      "coh_z_mean_s0": -0.06637285253662961,
+      "coh_z_mean_s1": -0.021673416315816714,
+      "coh_z_mean_s2": 0.6359042353956971,
+      "coh_z_mean_s3": 10.948678943478928,
+      "n_periodic_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 56.0,
+        "Subaru-Forester": 50.0
+      },
+      "n_ids_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 56.0,
+        "Subaru-Forester": 50.0
+      }
+    },
+    "oracle": {
+      "auroc_all": 0.8798692514195761,
+      "s1_vs_healthy": 0.5644975965592849,
+      "s2_vs_healthy": 0.8999884044526901,
+      "s3_vs_healthy": 0.9949664783268679,
+      "coherence_test_auroc": 0.5949583087367178,
+      "coh_z_mean_s0": -0.06637285253662961,
+      "coh_z_mean_s1": -0.02168250995345262,
+      "coh_z_mean_s2": 0.6028531185997568,
+      "coh_z_mean_s3": 10.157926557077552,
+      "n_periodic_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 56.0,
+        "Subaru-Forester": 50.0
+      },
+      "n_ids_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 56.0,
+        "Subaru-Forester": 50.0
+      }
+    },
+    "frac04": {
+      "auroc_all": 0.8808065581604543,
+      "s1_vs_healthy": 0.5662685528756957,
+      "s2_vs_healthy": 0.90328786473267,
+      "s3_vs_healthy": 0.9978231995277449,
+      "coherence_test_auroc": 0.5969330655816045,
+      "coh_z_mean_s0": -0.06637285253662961,
+      "coh_z_mean_s1": -0.021673416315816714,
+      "coh_z_mean_s2": 0.6359042353956971,
+      "coh_z_mean_s3": 10.949138159992593,
+      "n_periodic_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 56.0,
+        "Subaru-Forester": 50.0
+      },
+      "n_ids_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 56.0,
+        "Subaru-Forester": 50.0
+      }
+    },
+    "frac08": {
+      "auroc_all": 0.8788392681452746,
+      "s1_vs_healthy": 0.5642446027997976,
+      "s2_vs_healthy": 0.9052485663686962,
+      "s3_vs_healthy": 0.993891254849047,
+      "coherence_test_auroc": 0.5977509030471693,
+      "coh_z_mean_s0": -0.06637285253662961,
+      "coh_z_mean_s1": -0.021673416315816714,
+      "coh_z_mean_s2": 0.6359378121629952,
+      "coh_z_mean_s3": 10.944122363862531,
+      "n_periodic_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 55.0,
+        "Subaru-Forester": 50.0
+      },
+      "n_ids_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 56.0,
+        "Subaru-Forester": 50.0
+      }
+    },
+    "band13": {
+      "auroc_all": 0.8799527042221849,
+      "s1_vs_healthy": 0.5616514167650531,
+      "s2_vs_healthy": 0.8977641676505315,
+      "s3_vs_healthy": 0.9952616377129364,
+      "coherence_test_auroc": 0.5974184095125653,
+      "coh_z_mean_s0": -0.06637285253662961,
+      "coh_z_mean_s1": -0.021673416315816714,
+      "coh_z_mean_s2": 0.6359042353956971,
+      "coh_z_mean_s3": 10.949068885743618,
+      "n_periodic_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 56.0,
+        "Subaru-Forester": 50.0
+      },
+      "n_ids_per_vehicle": {
+        "GM-Impala": 51.0,
+        "GM-Silverado": 98.0,
+        "GM-Traverse": 62.0,
+        "KIA-Soul": 27.0,
+        "MIRGU-car": 56.0,
+        "Subaru-Forester": 50.0
+      }
+    }
+  },
+  "sampler": {
+    "nom": {
+      "auroc_all": 0.6719301647954037,
+      "s1_vs_healthy": 0.4998177163282312,
+      "s2_vs_healthy": 0.5463425398008859,
+      "s3_vs_healthy": 0.9558160826279549,
+      "coherence_test_auroc": 0.5108603834992618,
+      "coh_z_mean_s0": 0.11453108995588421,
+      "coh_z_mean_s1": 0.11456491923930788,
+      "coh_z_mean_s2": 0.104180290633262,
+      "coh_z_mean_s3": 0.2850269010133171,
+      "n_periodic_per_vehicle": {
+        "Ford-Fiesta": 2.0,
+        "GM-Cruze": 4.0,
+        "VW-Gol": 3.0
+      },
+      "n_ids_per_vehicle": {
+        "Ford-Fiesta": 36.0,
+        "GM-Cruze": 77.0,
+        "VW-Gol": 39.0
+      }
+    },
+    "oracle": {
+      "auroc_all": 0.6711209669166557,
+      "s1_vs_healthy": 0.5001863953335379,
+      "s2_vs_healthy": 0.545655892285426,
+      "s3_vs_healthy": 0.9543495899302663,
+      "coherence_test_auroc": 0.5114176278818181,
+      "coh_z_mean_s0": 0.1192666555958245,
+      "coh_z_mean_s1": 0.11930048487924816,
+      "coh_z_mean_s2": 0.10804621877368213,
+      "coh_z_mean_s3": 0.29371338142069964,
+      "n_periodic_per_vehicle": {
+        "Ford-Fiesta": 2.0,
+        "GM-Cruze": 4.0,
+        "VW-Gol": 3.0
+      },
+      "n_ids_per_vehicle": {
+        "Ford-Fiesta": 36.0,
+        "GM-Cruze": 77.0,
+        "VW-Gol": 39.0
+      }
+    },
+    "frac04": {
+      "auroc_all": 0.6724928913936523,
+      "s1_vs_healthy": 0.5001973597649226,
+      "s2_vs_healthy": 0.548281873602035,
+      "s3_vs_healthy": 0.9583392724003332,
+      "coherence_test_auroc": 0.5382308021943483,
+      "coh_z_mean_s0": 0.1742387770768105,
+      "coh_z_mean_s1": 0.17524351506058217,
+      "coh_z_mean_s2": 0.19586391801640293,
+      "coh_z_mean_s3": 1.0193817667189715,
+      "n_periodic_per_vehicle": {
+        "Ford-Fiesta": 14.0,
+        "GM-Cruze": 31.0,
+        "VW-Gol": 18.0
+      },
+      "n_ids_per_vehicle": {
+        "Ford-Fiesta": 36.0,
+        "GM-Cruze": 77.0,
+        "VW-Gol": 39.0
+      }
+    },
+    "frac08": {
+      "auroc_all": 0.6738690417452451,
+      "s1_vs_healthy": 0.5000918271128459,
+      "s2_vs_healthy": 0.5503541511337222,
+      "s3_vs_healthy": 0.9577170409192579,
+      "coherence_test_auroc": 0.6201003839378388,
+      "coh_z_mean_s0": 0.008595915761274213,
+      "coh_z_mean_s1": 0.008595915761274213,
+      "coh_z_mean_s2": 0.008778771145628259,
+      "coh_z_mean_s3": 0.012172779897731596,
+      "n_periodic_per_vehicle": {
+        "Ford-Fiesta": 0.0,
+        "GM-Cruze": 0.0,
+        "VW-Gol": 0.0
+      },
+      "n_ids_per_vehicle": {
+        "Ford-Fiesta": 36.0,
+        "GM-Cruze": 77.0,
+        "VW-Gol": 39.0
+      }
+    },
+    "band13": {
+      "auroc_all": 0.6743280630966478,
+      "s1_vs_healthy": 0.49998218279900003,
+      "s2_vs_healthy": 0.5524812508223323,
+      "s3_vs_healthy": 0.9588230779351783,
+      "coherence_test_auroc": 0.5768106387877724,
+      "coh_z_mean_s0": 0.06150977042078595,
+      "coh_z_mean_s1": 0.06155001456204137,
+      "coh_z_mean_s2": 0.0627834014116781,
+      "coh_z_mean_s3": 0.18271221436774177,
+      "n_periodic_per_vehicle": {
+        "Ford-Fiesta": 0.0,
+        "GM-Cruze": 1.0,
+        "VW-Gol": 1.0
+      },
+      "n_ids_per_vehicle": {
+        "Ford-Fiesta": 36.0,
+        "GM-Cruze": 77.0,
+        "VW-Gol": 39.0
+      }
+    }
+  },
+  "poll": {
+    "nom": {
+      "auroc_all": 0.7225349917022357,
+      "s1_vs_healthy": 0.49986088171393733,
+      "s2_vs_healthy": 0.5237596272813919,
+      "s3_vs_healthy": 0.893580431089089,
+      "coherence_test_auroc": 0.4916896557167749,
+      "coh_z_mean_s0": 0.05088377237649531,
+      "coh_z_mean_s1": 0.05078993702977009,
+      "coh_z_mean_s2": 0.04337952974378485,
+      "coh_z_mean_s3": -0.15324142126636037
+    },
+    "oracle": {
+      "auroc_all": 0.6895930642134489,
+      "s1_vs_healthy": 0.5002042374837942,
+      "s2_vs_healthy": 0.520817423529342,
+      "s3_vs_healthy": 0.9025195209595017,
+      "coherence_test_auroc": 0.48380233955517665,
+      "coh_z_mean_s0": 0.053078302643717934,
+      "coh_z_mean_s1": 0.05298380388502324,
+      "coh_z_mean_s2": 0.04377616667954224,
+      "coh_z_mean_s3": -0.1495647746377066
+    }
+  },
+  "ved": {
+    "nom": {
+      "auroc_all": 0.7577655476927115,
+      "s1_vs_healthy": 0.5001107151825488,
+      "s2_vs_healthy": 0.489983005475369,
+      "s3_vs_healthy": 0.8364443759416762,
+      "coherence_test_auroc": 0.506574055150832,
+      "coh_z_mean_s0": 0.8569693200148786,
+      "coh_z_mean_s1": 0.856982421732903,
+      "coh_z_mean_s2": 0.8368202457085121,
+      "coh_z_mean_s3": 0.49054448916861837
+    },
+    "oracle": {
+      "auroc_all": 0.6999593212687334,
+      "s1_vs_healthy": 0.5000225609905886,
+      "s2_vs_healthy": 0.489900864704341,
+      "s3_vs_healthy": 0.8725108275695476,
+      "coherence_test_auroc": 0.4741892351918017,
+      "coh_z_mean_s0": 0.8572953240104837,
+      "coh_z_mean_s1": 0.8573184665416927,
+      "coh_z_mean_s2": 0.8375026196792305,
+      "coh_z_mean_s3": 0.5248991847829522
+    }
+  }
+}

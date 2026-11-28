@@ -40,7 +40,6 @@ Set `OCWD_DATA` to use another location.
 ## Documentation
 
 * `docs/PROJECT_GUIDE.md` (also `.docx`): what the project does, code map, results, how to extend
-* `docs/GIT_GUIDE.md` (also `.docx`): how to commit, push, open a pull request, tag a release, get a DOI
 
 One-command reproduction: `bash ocwd/get_data.sh && bash ocwd/run_all.sh`.
 

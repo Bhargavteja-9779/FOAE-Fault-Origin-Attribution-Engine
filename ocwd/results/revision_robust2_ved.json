@@ -1,0 +1,83 @@
+{
+  "results": {
+    "nominal": {
+      "auroc_all": 0.7475892625024683,
+      "s1_vs_healthy": 0.4995601424023434,
+      "s2_vs_healthy": 0.47909300191356696,
+      "s3_vs_healthy": 0.8289758367771385
+    },
+    "durations exponential": {
+      "auroc_all": 0.728710753171639,
+      "s1_vs_healthy": 0.500072273735263,
+      "s2_vs_healthy": 0.4920062052417814,
+      "s3_vs_healthy": 0.7290695617832115
+    },
+    "durations Weibull k=0.5 (heavy tail)": {
+      "auroc_all": 0.804772407580775,
+      "s1_vs_healthy": 0.49851723417826715,
+      "s2_vs_healthy": 0.5948440947208564,
+      "s3_vs_healthy": 0.9767683447432312
+    },
+    "durations fixed (no spread)": {
+      "auroc_all": 0.6549137941852377,
+      "s1_vs_healthy": 0.5000946484051477,
+      "s2_vs_healthy": 0.4930294024471496,
+      "s3_vs_healthy": 0.45190635738953666
+    },
+    "duration spread sigma_d=0.5": {
+      "auroc_all": 0.673763876438786,
+      "s1_vs_healthy": 0.49962460276082116,
+      "s2_vs_healthy": 0.4941042744853471,
+      "s3_vs_healthy": 0.5272535909569398
+    },
+    "duration spread sigma_d=2": {
+      "auroc_all": 0.8148639312271311,
+      "s1_vs_healthy": 0.4949110056384168,
+      "s2_vs_healthy": 0.6443720247016356,
+      "s3_vs_healthy": 0.9822678965395264
+    },
+    "clustered interruptions (Markov chatter)": {
+      "auroc_all": 0.7925372810537926,
+      "s1_vs_healthy": 0.4992932445544315,
+      "s2_vs_healthy": 0.5527505927511751,
+      "s3_vs_healthy": 0.9276211393039844
+    },
+    "mounting gain, sd 0.5": {
+      "auroc_all": 0.7458548556348417,
+      "s1_vs_healthy": 0.5001060133168352,
+      "s2_vs_healthy": 0.48432476797822477,
+      "s3_vs_healthy": 0.819161525227973
+    },
+    "mounting gain, sd 1.0": {
+      "auroc_all": 0.7266869258055946,
+      "s1_vs_healthy": 0.4994775692158636,
+      "s2_vs_healthy": 0.4896359108479503,
+      "s3_vs_healthy": 0.7472646078182068
+    },
+    "mounting resonance, gain 1": {
+      "auroc_all": 0.750474707033886,
+      "s1_vs_healthy": 0.4997595610871106,
+      "s2_vs_healthy": 0.48418750115424886,
+      "s3_vs_healthy": 0.8310692890253308
+    },
+    "mounting resonance, gain 3": {
+      "auroc_all": 0.75268404290633,
+      "s1_vs_healthy": 0.49898870043655463,
+      "s2_vs_healthy": 0.4820814409571529,
+      "s3_vs_healthy": 0.8489512672586839
+    },
+    "weights (0.8, 0.2)": {
+      "auroc_all": 0.7480727595852377,
+      "s1_vs_healthy": 0.5005686007378668,
+      "s2_vs_healthy": 0.47982035626156916,
+      "s3_vs_healthy": 0.8030274348968136
+    },
+    "weights (0.2, 0.8)": {
+      "auroc_all": 0.7465246307232394,
+      "s1_vs_healthy": 0.49955019810461687,
+      "s2_vs_healthy": 0.4781598361179735,
+      "s3_vs_healthy": 0.8306818165674841
+    }
+  },
+  "seconds": 755.6399631500244
+}

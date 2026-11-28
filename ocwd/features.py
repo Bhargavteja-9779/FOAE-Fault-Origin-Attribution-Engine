@@ -15,10 +15,21 @@ Three families:
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 from scipy.stats import spearmanr, chi2
 
 EPS = 1e-9
+
+# Sensitivity-analysis switches (environment variables; the defaults are the
+# published configuration).  A periodic identifier is one whose inter-arrival
+# times fall within [PER_LO, PER_HI] x median for at least PER_FRAC of its gaps.
+PER_LO = float(os.environ.get("OCWD_PERIODIC_LO", 0.5))
+PER_HI = float(os.environ.get("OCWD_PERIODIC_HI", 1.5))
+PER_FRAC = float(os.environ.get("OCWD_PERIODIC_FRAC", 0.6))
+PROXY_WE = float(os.environ.get("OCWD_PROXY_WE", 0.5))     # engine weight of the excitation proxy
+DISPERSION = os.environ.get("OCWD_DISPERSION", "0") == "1"  # add over-dispersion diagnostics
 
 
 # ---------------------------------------------------------------------------
@@ -67,6 +78,57 @@ def coherence(y: np.ndarray, v: np.ndarray, prefix: str = "coh") -> dict:
     hi, lo = y[v > med], y[v <= med]
     if len(hi) and len(lo):
         out[f"{prefix}_hilo"] = float(np.log((hi.mean() + 0.1) / (lo.mean() + 0.1)))
+    if DISPERSION:
+        out.update(dispersion(y.astype(float), np.log(v + 0.05), out[f"{prefix}_beta"],
+                              out[f"{prefix}_z"], prefix))
+    return out
+
+
+def dispersion(y: np.ndarray, x: np.ndarray, b: float, z: float, prefix: str = "coh") -> dict:
+    """Over-dispersion and serial-correlation diagnostics of the Poisson GLM.
+
+    phi  : Pearson dispersion of the fitted model (1 for a Poisson process)
+    ac1  : lag-1 autocorrelation of the Pearson residuals
+    zq   : quasi-Poisson Wald statistic, z / sqrt(max(phi, 1))
+    znb  : Wald statistic of a negative-binomial (NB2) GLM, moment estimate of alpha
+    """
+    out = {f"{prefix}_phi": 1.0, f"{prefix}_ac1": 0.0, f"{prefix}_zq": z, f"{prefix}_znb": z}
+    if len(y) < 5 or y.sum() < 2 or np.std(x) < EPS:
+        return out
+    xs = (x - x.mean()) / (x.std() + EPS)
+    X = np.c_[np.ones_like(xs), xs]
+    mu = np.exp(np.clip(np.log(y.mean() + EPS) + b * xs, -20, 20))
+    mu *= y.sum() / (mu.sum() + EPS)                     # intercept consistent with the counts
+    r = (y - mu) / np.sqrt(mu + EPS)
+    phi = float(np.sum(r ** 2) / max(len(y) - 2, 1))
+    out[f"{prefix}_phi"] = phi
+    if np.std(r) > EPS:
+        out[f"{prefix}_ac1"] = float(np.corrcoef(r[:-1], r[1:])[0, 1])
+    out[f"{prefix}_zq"] = float(z / np.sqrt(max(phi, 1.0)))
+    # NB2: Var = mu + alpha mu^2; moment estimate of alpha, then IRLS with fixed alpha
+    alpha = max(float(np.sum((y - mu) ** 2 - mu) / (np.sum(mu ** 2) + EPS)), 0.0)
+    beta = np.array([np.log(y.mean() + EPS), 0.0])
+    H = np.eye(2)
+    for _ in range(25):
+        eta = np.clip(X @ beta, -20, 20)
+        m = np.exp(eta)
+        w = m / (1.0 + alpha * m)
+        zz = eta + (y - m) / (m + EPS)
+        XtW = X.T * w
+        H = XtW @ X + 1e-6 * np.eye(2)
+        try:
+            nb = np.linalg.solve(H, XtW @ zz)
+        except np.linalg.LinAlgError:
+            break
+        done = np.max(np.abs(nb - beta)) < 1e-6
+        beta = nb
+        if done:
+            break
+    try:
+        se = np.sqrt(max(np.linalg.inv(H)[1, 1], EPS))
+        out[f"{prefix}_znb"] = float(np.clip(beta[1] / se, -50, 50))
+    except np.linalg.LinAlgError:
+        pass
     return out
 
 
@@ -79,7 +141,7 @@ def excitation_series(grid, rpm, speed):
         return None
     r = np.interp(grid, rt, rv) if len(rt) >= 2 else np.full(len(grid), 1500.0)
     s = np.interp(grid, st, sv) if len(st) >= 2 else np.full(len(grid), 40.0)
-    return 0.5 * r / 2000.0 + 0.5 * s / 60.0
+    return PROXY_WE * r / 2000.0 + (1.0 - PROXY_WE) * s / 60.0
 
 
 # ---------------------------------------------------------------------------
@@ -122,6 +184,7 @@ def passive_features(t: np.ndarray, can_id: np.ndarray, t0: float, W: float,
     gap_mid = []
     tot_miss = gap_ev = 0
     expected = 0.0
+    n_per = 0
     for k in range(len(ids)):
         tk = t[inv == k]
         if len(tk) < 6:
@@ -131,9 +194,10 @@ def passive_features(t: np.ndarray, can_id: np.ndarray, t0: float, W: float,
         if P <= 0:
             continue
         r = d / P
-        core = r[(r > 0.5) & (r < 1.5)]
-        if len(core) < 0.6 * len(r):      # not periodic enough (event-driven ID)
+        core = r[(r > PER_LO) & (r < PER_HI)]
+        if len(core) < PER_FRAC * len(r):  # not periodic enough (event-driven ID)
             continue
+        n_per += 1
         miss = np.where(r >= 1.5, np.round(r) - 1, 0)
         tot_miss += miss.sum()
         expected += len(tk) + miss.sum()
@@ -149,6 +213,7 @@ def passive_features(t: np.ndarray, can_id: np.ndarray, t0: float, W: float,
         bunch += np.sum(r < 0.5)
         norm_n += len(r)
         jit.append(np.abs(core - 1))
+    f["n_periodic"] = n_per
     f["miss_ratio"] = tot_miss / (expected + EPS)
     f["gap_events_pm"] = gap_ev * 60 / W
     f["miss_pm"] = tot_miss * 60 / W

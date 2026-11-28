@@ -1,0 +1,128 @@
+{
+  "sampler": {
+    "1": {
+      "s1_vs_healthy": 0.4860444444444445,
+      "s1_vs_all_negatives": 0.4842222222222222,
+      "s2_vs_healthy": 0.5516,
+      "s2_vs_all_negatives": 0.5483222222222223,
+      "s3_vs_healthy": 0.9442222222222223,
+      "s3_vs_all_negatives": 0.9424888888888889
+    },
+    "3": {
+      "s1_vs_healthy": 0.5062666666666666,
+      "s1_vs_all_negatives": 0.5196388888888889,
+      "s2_vs_healthy": 0.5793777777777778,
+      "s2_vs_all_negatives": 0.5897333333333334,
+      "s3_vs_healthy": 0.9917333333333334,
+      "s3_vs_all_negatives": 0.9921888888888889
+    },
+    "5": {
+      "s1_vs_healthy": 0.49746666666666667,
+      "s1_vs_all_negatives": 0.5096444444444445,
+      "s2_vs_healthy": 0.5577777777777778,
+      "s2_vs_all_negatives": 0.5650444444444445,
+      "s3_vs_healthy": 0.9997777777777778,
+      "s3_vs_all_negatives": 0.9998222222222222
+    },
+    "10": {
+      "s1_vs_healthy": 0.4972888888888889,
+      "s1_vs_all_negatives": 0.5239,
+      "s2_vs_healthy": 0.5902666666666666,
+      "s2_vs_all_negatives": 0.6055666666666668,
+      "s3_vs_healthy": 1.0,
+      "s3_vs_all_negatives": 1.0
+    },
+    "20": {
+      "s1_vs_healthy": 0.4776888888888889,
+      "s1_vs_all_negatives": 0.5107111111111111,
+      "s2_vs_healthy": 0.6261777777777778,
+      "s2_vs_all_negatives": 0.6351444444444444,
+      "s3_vs_healthy": 1.0,
+      "s3_vs_all_negatives": 1.0
+    }
+  },
+  "poll": {
+    "1": {
+      "s1_vs_healthy": 0.5142666666666666,
+      "s1_vs_all_negatives": 0.6157833333333333,
+      "s2_vs_healthy": 0.5535555555555555,
+      "s2_vs_all_negatives": 0.6520666666666668,
+      "s3_vs_healthy": 0.8808666666666667,
+      "s3_vs_all_negatives": 0.9032611111111111
+    },
+    "3": {
+      "s1_vs_healthy": 0.5114666666666667,
+      "s1_vs_all_negatives": 0.6504666666666666,
+      "s2_vs_healthy": 0.5176000000000001,
+      "s2_vs_all_negatives": 0.6439888888888888,
+      "s3_vs_healthy": 0.9406666666666665,
+      "s3_vs_all_negatives": 0.9695222222222223
+    },
+    "5": {
+      "s1_vs_healthy": 0.5115999999999999,
+      "s1_vs_all_negatives": 0.6487666666666667,
+      "s2_vs_healthy": 0.5508000000000001,
+      "s2_vs_all_negatives": 0.6700555555555555,
+      "s3_vs_healthy": 0.9676444444444444,
+      "s3_vs_all_negatives": 0.9852
+    },
+    "10": {
+      "s1_vs_healthy": 0.511688888888889,
+      "s1_vs_all_negatives": 0.6485111111111111,
+      "s2_vs_healthy": 0.6206222222222222,
+      "s2_vs_all_negatives": 0.6991,
+      "s3_vs_healthy": 0.9784444444444443,
+      "s3_vs_all_negatives": 0.9908111111111111
+    },
+    "20": {
+      "s1_vs_healthy": 0.48386666666666667,
+      "s1_vs_all_negatives": 0.653588888888889,
+      "s2_vs_healthy": 0.634,
+      "s2_vs_all_negatives": 0.7067222222222223,
+      "s3_vs_healthy": 0.9953777777777777,
+      "s3_vs_all_negatives": 0.9988444444444444
+    }
+  },
+  "fullbus": {
+    "1": {
+      "s1_vs_healthy": 0.5929388888888889,
+      "s1_vs_all_negatives": 0.732611111111111,
+      "s2_vs_healthy": 0.9148222222222222,
+      "s2_vs_all_negatives": 0.9338722222222222,
+      "s3_vs_healthy": 0.9846,
+      "s3_vs_all_negatives": 0.9888583333333334
+    },
+    "3": {
+      "s1_vs_healthy": 0.6206666666666667,
+      "s1_vs_all_negatives": 0.8071083333333333,
+      "s2_vs_healthy": 0.9657333333333334,
+      "s2_vs_all_negatives": 0.9829527777777778,
+      "s3_vs_healthy": 1.0,
+      "s3_vs_all_negatives": 0.999986111111111
+    },
+    "5": {
+      "s1_vs_healthy": 0.6232333333333333,
+      "s1_vs_all_negatives": 0.8165472222222221,
+      "s2_vs_healthy": 0.9883111111111111,
+      "s2_vs_all_negatives": 0.9943583333333333,
+      "s3_vs_healthy": 1.0,
+      "s3_vs_all_negatives": 1.0
+    },
+    "10": {
+      "s1_vs_healthy": 0.666368,
+      "s1_vs_all_negatives": 0.8359160000000001,
+      "s2_vs_healthy": 0.998368,
+      "s2_vs_all_negatives": 0.999324,
+      "s3_vs_healthy": 1.0,
+      "s3_vs_all_negatives": 1.0
+    },
+    "20": {
+      "s1_vs_healthy": 0.6922079999999999,
+      "s1_vs_all_negatives": 0.842828,
+      "s2_vs_healthy": 1.0,
+      "s2_vs_all_negatives": 1.0,
+      "s3_vs_healthy": 1.0,
+      "s3_vs_all_negatives": 1.0
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "v": 0.6,
+  "frame_rate": 1500.0,
+  "txn_rate": 10.0,
+  "rows": [
+    {
+      "R": 1,
+      "interruptions_per_s": 0.08999785593049722,
+      "brownouts_per_hour": 0.0010459015965610862,
+      "frame_loss_pct": 0.00186133364796998,
+      "txn_loss_pct": 0.006805324558917139,
+      "tester_offline_pct": 5.810564425339368e-05
+    },
+    {
+      "R": 2,
+      "interruptions_per_s": 0.7041567257941562,
+      "brownouts_per_hour": 0.14353437768186622,
+      "frame_loss_pct": 0.020269047199665494,
+      "txn_loss_pct": 0.0654092177501253,
+      "tester_offline_pct": 0.007974132093437012
+    },
+    {
+      "R": 4,
+      "interruptions_per_s": 2.905363705063465,
+      "brownouts_per_hour": 6.600506636273427,
+      "frame_loss_pct": 0.25299803259845666,
+      "txn_loss_pct": 0.6419941208582534,
+      "tester_offline_pct": 0.3666948131263015
+    },
+    {
+      "R": 6,
+      "interruptions_per_s": 5.083218287979282,
+      "brownouts_per_hour": 38.485611864194574,
+      "frame_loss_pct": 1.149602551399622,
+      "txn_loss_pct": 2.686799124429761,
+      "tester_offline_pct": 2.1380895480108095
+    },
+    {
+      "R": 8,
+      "interruptions_per_s": 6.795374833073611,
+      "brownouts_per_hour": 110.37352160292336,
+      "frame_loss_pct": 3.0547570419443453,
+      "txn_loss_pct": 6.955020589809162,
+      "tester_offline_pct": 6.13186231127352
+    },
+    {
+      "R": 10,
+      "interruptions_per_s": 8.065738996598478,
+      "brownouts_per_hour": 225.0291829743,
+      "frame_loss_pct": 6.029568425717502,
+      "txn_loss_pct": 13.585050463885715,
+      "tester_offline_pct": 12.50162127635
+    },
+    {
+      "R": 12,
+      "interruptions_per_s": 8.997161704884324,
+      "brownouts_per_hour": 377.9949264711644,
+      "frame_loss_pct": 9.959682129052917,
+      "txn_loss_pct": 22.32693103620111,
+      "tester_offline_pct": 20.99971813728691
+    },
+    {
+      "R": 15,
+      "interruptions_per_s": 9.955471614593597,
+      "brownouts_per_hour": 663.6718701887825,
+      "frame_loss_pct": 17.254389520824382,
+      "txn_loss_pct": 38.53620265070172,
+      "tester_offline_pct": 36.87065945493236
+    },
+    {
+      "R": 20,
+      "interruptions_per_s": 10.863441189143257,
+      "brownouts_per_hour": 1233.6270738374997,
+      "frame_loss_pct": 31.74280797208632,
+      "txn_loss_pct": 70.71049901508874,
+      "tester_offline_pct": 68.53483743541665
+    },
+    {
+      "R": 25,
+      "interruptions_per_s": 11.330622139619493,
+      "brownouts_per_hour": 1855.0709416936681,
+      "frame_loss_pct": 47.50451108378918,
+      "txn_loss_pct": 100.0,
+      "tester_offline_pct": 100.0
+    },
+    {
+      "R": 30,
+      "interruptions_per_s": 11.58663122372037,
+      "brownouts_per_hour": 2482.8728364285507,
+      "frame_loss_pct": 63.416070306110406,
+      "txn_loss_pct": 100.0,
+      "tester_offline_pct": 100.0
+    },
+    {
+      "R": 40,
+      "interruptions_per_s": 11.823881417093423,
+      "brownouts_per_hour": 3676.049795535762,
+      "frame_loss_pct": 93.66290510090568,
+      "txn_loss_pct": 100.0,
+      "tester_offline_pct": 100.0
+    },
+    {
+      "R": 60,
+      "interruptions_per_s": 11.956552768268262,
+      "brownouts_per_hour": 5665.553962411013,
+      "frame_loss_pct": 100.0,
+      "txn_loss_pct": 100.0,
+      "tester_offline_pct": 100.0
+    }
+  ]
+}

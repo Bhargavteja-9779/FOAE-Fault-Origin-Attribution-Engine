@@ -66,6 +66,10 @@ class ContactParams:
     process: str = "poisson"
     burst_rate: float = 100.0    # markov: interruption rate inside a chatter episode (1/s)
     burst_tau: float = 0.1       # markov: mean chatter-episode length (s)
+    # revision stress tests (defaults reproduce the published model exactly)
+    d_dist: str = "lognormal"    # interruption-duration law: lognormal | exponential | weibull05 | fixed
+    mount_sigma: float = 0.0     # per-window log-normal gain of the DLC mounting (unmeasured transfer path)
+    resonance: float = 0.0       # amplitude of a mounting resonance in the engine-order term
 
 
 STAGES = {  # contact resistance ranges (ohm) per wear stage
@@ -93,8 +97,15 @@ def vibration(grid: np.ndarray, rpm: tuple, speed: tuple, p: ContactParams,
     st, sv = speed
     r = np.interp(grid, rt, rv) if len(rt) else np.full(len(grid), 1500.0)
     s = np.interp(grid, st, sv) if len(st) else np.full(len(grid), 40.0)
-    base = p.w_engine * (r / 2000.0) + p.w_road * (s / 60.0)
-    return base * ou_lognormal(grid, p.ou_sigma, p.ou_tau, rng)
+    eng = r / 2000.0
+    if p.resonance > 0:   # structural resonance of the mounting at an unknown engine speed
+        r0 = rng.uniform(1200.0, 3500.0)
+        eng = eng * (1.0 + p.resonance * np.exp(-0.5 * ((r - r0) / 300.0) ** 2))
+    base = p.w_engine * eng + p.w_road * (s / 60.0)
+    v = base * ou_lognormal(grid, p.ou_sigma, p.ou_tau, rng)
+    if p.mount_sigma > 0:  # unknown, vehicle-specific gain of the transfer path to the DLC
+        v = v * np.exp(p.mount_sigma * rng.standard_normal() - p.mount_sigma ** 2 / 2)
+    return v
 
 
 def ou_lognormal(grid: np.ndarray, sigma: float, tau: float, rng: np.random.Generator) -> np.ndarray:
@@ -140,13 +151,26 @@ def sample_interruptions(grid: np.ndarray, v: np.ndarray, R: float, p: ContactPa
     idx = np.repeat(np.arange(len(grid)), n)
     start = grid[idx] + rng.uniform(0, 1, k) * dt[idx]
     med = p.d0 * (R / p.R_th) ** p.d_gamma
-    dur = np.minimum(med * np.exp(p.d_sigma * rng.standard_normal(k)), p.d_cap)
+    dur = np.minimum(_durations(med, k, p, rng), p.d_cap)
     power = rng.uniform(size=k) < p.p_power
     reset = power & (dur > p.holdup)
     lo, hi = (p.poll_reset_lo, p.poll_reset_hi) if poll else (p.reset_lo, p.reset_hi)
     rlen = np.where(reset, rng.uniform(lo, hi, k), 0.0)
     o = np.argsort(start)
     return Interruptions(start[o], dur[o], power[o], rlen[o])
+
+
+def _durations(med: float, k: int, p: ContactParams, rng: np.random.Generator) -> np.ndarray:
+    """Interruption durations with median ``med`` under the chosen distribution."""
+    if p.d_dist == "lognormal":
+        return med * np.exp(p.d_sigma * rng.standard_normal(k))
+    if p.d_dist == "exponential":
+        return rng.exponential(med / np.log(2.0), k)
+    if p.d_dist == "weibull05":   # heavy-tailed: shape 0.5, same median
+        return med / np.log(2.0) ** 2 * rng.weibull(0.5, k)
+    if p.d_dist == "fixed":
+        return np.full(k, med)
+    raise ValueError(p.d_dist)
 
 
 def sample_interruptions_markov(grid: np.ndarray, v: np.ndarray, R: float, p: ContactParams,

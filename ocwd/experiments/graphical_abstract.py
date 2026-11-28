@@ -1,4 +1,4 @@
-"""Graphical abstract (IEEE Access optional item): problem -> method -> results."""
+"""Graphical abstract: problem -> method -> results."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -21,9 +21,9 @@ def main():
     fig = plt.figure(figsize=(13.2, 5.9), dpi=150)
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
     fig.patch.set_facecolor(BG)
-    ax.text(0.5, 0.95, "Excitation-Coherent Telemetry Analysis for Predictive OBD-II Connector Wear Detection",
+    ax.text(0.5, 0.95, "Physics-Informed Detection and Early Warning of OBD-II Connector Wear Using In-Vehicle CAN Telemetry",
             ha="center", fontsize=14.5, weight="bold", color=INK)
-    ax.text(0.5, 0.895, "Real telemetry from 5 public datasets  ·  9 vehicles in detail + 381-vehicle fleet  ·  vehicle-disjoint validation",
+    ax.text(0.5, 0.895, "Real telemetry from 5 public datasets (9 vehicles + 381-vehicle fleet)  ·  connector faults from a stress-tested physics model  ·  vehicle-disjoint validation",
             ha="center", fontsize=9.5, color=INK2)
     box(ax, 0.025, 0.12, 0.29, 0.71, "Problem", [
         "Telematics / insurance dongles stay", "plugged into the J1962 port for years.",
@@ -33,18 +33,18 @@ def main():
     box(ax, 0.355, 0.12, 0.29, 0.71, "Method: ECTA", [
         "Uses only what the tool already records.", "1  Loss features (self-referenced)",
         "2  Loss-structure features", "    (selectivity, lateness, load)",
-        "3  Excitation coherence: do losses rise", "    with the car's own rpm and speed?",
-        "    Poisson GLM  y ~ exp(α + β·log v)", "Physics model + first-principles",
-        "observability law."], BLUE)
+        "3  Excitation features: how losses relate", "    to the car's own rpm and speed",
+        "    (Poisson GLM  y ~ exp(α + β·log v))", "Physics model with sourced parameters",
+        "+ first-principles observability law."], BLUE)
     box(ax, 0.685, 0.12, 0.29, 0.71, "Results", [
         "Unseen vehicles (full-bus, 6-fold LOVO):", "  AUROC 0.880; moderate 0.891,",
-        "  severe 0.995; deep baselines ≤ 0.65", "Moderate wear confirmed in ~2 min",
-        "Observability law predicts", "  detectability: Spearman ρ = 0.93",
-        "Holds on a different fault model (0.856)", "Fleet: 88 % timely warnings,",
+        "  severe 0.995; deep baselines ≤ 0.65", "0.84–0.95 across 28 fault-model tests",
+        "  and when trained on another make", "Observability law: Spearman ρ = 0.93",
+        "Polling tools: warn only near brown-out", "Fleet: 88 % timely warnings,",
         "  1.5 % false alarms"], RED)
     for x0, x1 in ((0.318, 0.352), (0.648, 0.682)):
         ax.add_patch(FancyArrowPatch((x0, 0.475), (x1, 0.475), arrowstyle="-|>", mutation_scale=22, color=MUTED, lw=2))
-    ax.text(0.5, 0.045, "No added hardware  ·  open, reproducible code  ·  limits reported (incipient wear, low-rate tools, long-horizon RUL)",
+    ax.text(0.5, 0.045, "No added hardware  ·  open, reproducible code  ·  model-based evidence; bench and field validation still required",
             ha="center", fontsize=9, color=INK2, style="italic")
     out = paths.FIGURES
     fig.savefig(out / "graphical_abstract.png", dpi=150, facecolor=BG)
